@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NaufalHas4n Portfolio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* ================= ROOT VARIABLES ================= */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #333;
+    --card-bg: #f8f9fa;
+    --accent-color: #4a90e2;
+    --nav-bg: #ffffff;
+}
+
+[data-theme="dark"] {
+    --bg-color: #121212;
+    --text-color: #e0e0e0;
+    --card-bg: #1e1e1e;
+    --accent-color: #3793ff;
+    --nav-bg: #181818;
+}
+
+/* ================= GLOBAL ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: 0.3s;
+}
+
+/* ================= NAVBAR ================= */
+nav {
+    background: var(--nav-bg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    height: 80px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 1.5rem;
+    margin-left: 0;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+    margin-left: auto;
+    margin-right: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 600;
+    position: relative;
+    font-size: 1.1rem; /* Diperkecil agar lebih proporsional di desktop */
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: var(--accent-color);
+    bottom: -4px;
+    left: 0;
+    transition: 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.theme-toggle {
+    cursor: pointer;
+    font-size: 1.2rem;
+    background: none;
+    border: none;
+    color: var(--text-color);
+}
+
+/* ================= HAMBURGER ================= */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 6px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--text-color);
+    transition: 0.3s;
+    border-radius: 2px;
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 6px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* ================= SECTIONS ================= */
+section {
+    padding: 120px 8%;
+}
+
+#home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.home-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    width: 100%;
+}
+
+.home-text {
+    flex: 1;
+}
+
+.home-text .intro {
+    letter-spacing: 3px;
+    font-size: 0.9rem;
+    opacity: 0.7;
+    margin-bottom: 15px;
+}
+
+.home-text h1 {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.home-text h1 span {
+    color: var(--accent-color);
+}
+
+.home-text .desc {
+    max-width: 1000px;
+    font-size: 1.1rem; /* Diperkecil agar teks deskripsi tidak sebesar judul */
+    opacity: 0.8;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 12px 24px;
+    background: var(--accent-color);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+}
+
+.sosmed-icons {
+    margin-top: 25px;
+    display: flex;
+    gap: 25px;
+}
+
+.sosmed-icons a {
+    font-size: 2rem;
+    color: var(--text-color);
+    transition: 0.3s;
+}
+
+.sosmed-icons a:hover {
+    color: var(--accent-color);
+}
+
+.home-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.home-image img {
+    width: 320px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* ================= GRID ================= */
+h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px; /* Diperkecil dari 100px agar layout tidak terlalu renggang */
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--card-bg);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: 0.3s;
+    padding: 20px 0;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 80%;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+    border-radius: 15px;
+    padding-top: 10px;
+}
+
+.card p {
+    font-size: 1.1rem;
+    padding: 15px;
+    font-weight: bold;
+    text-align: center;
+}
+
+#project .card img {
+    width: 100%;
+    height: 320px; /* Diperkecil dari 500px agar gambar project pas di layar laptop */
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+#sertifikat .grid-container {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Diubah ke auto-fit agar susunan 4 kartu rapi */
+}
+
+/* ================= WISHLIST SKILLS ================= */
+#wishlist {
+    text-align: center;
+    padding: 80px 8%;
+}
+
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.skill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 50px;
+    font-weight: 600;
+    color: white;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.skill i {
+    font-size: 1.5rem;
+}
+
+.skill:hover {
+    transform: translateY(-3px);
+}
+
+/* Warna Brand */
+.html { background: #E34F26; }
+.css { background: #1572B6; }
+.js { background: #F7DF1E; color: black; }
+.python { background: #3776AB; }
+.networking { background: #2ECC71; }
+.linux { background: #FCC624; color: black; }
+.ethical { background: #8E44AD; }
+.git { background: #F05032; }
+
+footer {
+    text-align: center;
+    padding: 40px;
+    background: var(--nav-bg);
+    margin-top: 50px;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+
+    nav { height: 60px; padding: 0 4%; }
+
+    .nav-links {
+        position: fixed;
+        top: 60px;
+        right: -100%;
+        height: 100vh;
+        width: 220px;
+        background: var(--nav-bg);
+        flex-direction: column;
+        align-items: center;
+        padding-top: 40px;
+        gap: 30px;
+        transition: 0.3s;
+        box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+    }
+
+    .nav-links.active { right: 0; }
+    .nav-links a { font-size: 1rem; font-weight: 600; }
+
+    .theme-toggle { font-size: 1rem; padding: 5px; }
+
+    .hamburger { display: flex; gap: 5px; }
+    .hamburger span { width: 20px; height: 3px; border-radius: 2px; }
+
+    .logo { font-size: 1.3rem; font-weight: 600; margin-left: 0; }
+
+    .sosmed-icons { justify-content: center; }
+
+    .home-container { flex-direction: column-reverse; text-align: center; gap: 40px; }
+    .home-text h1 { font-size: 1.8rem; }
+    .home-image img { width: 250px; }
+
+    .home-text .desc { font-size: 1rem; line-height: 1.5; text-align: justify; }
+    .btn-primary { font-size: 1rem; padding: 12px 20px; }
+    .sosmed-icons a { font-size: 1.5rem; }
+
+    #project .grid-container { grid-template-columns: 1fr; gap: 40px; }
+    #project .card { height: auto; }
+    #project .card img { width: 100%; height: 200px; object-fit: cover; border-radius: 15px; }
+    #project .card p { font-size: 0.8rem; padding: 10px; text-align: center; }
+
+    #project h2, #sertifikat h2, #wishlist h2 { font-size: 1.3rem; text-align: center; margin-bottom: 30px; }
+    #sertifikat .grid-container { grid-template-columns: 1fr; gap: 40px; }
+    #sertifikat .card { height: auto; }
+    #sertifikat .card img { width: 100%; height: 200px; object-fit: cover; border-radius: 15px; }
+    #sertifikat .card p { font-size: 0.8rem; padding: 10px; text-align: center; }
+
+    #home { padding-bottom: 1px; }
+    #project { padding-bottom: 10px; }
+    #sertifikat { padding-bottom: 40px; }
+    #wishlist { padding-top: 40px; }
+
+    .grid-container { grid-template-columns: 1fr; }
+    .skills-container { justify-content: center; gap: 12px; }
+    .skill { width: 140px; justify-content: center; font-size: 0.7rem; padding: 8px 12px; }
+    .skill i { font-size: 1rem; }
+
+    footer { font-size: 0.7rem; padding: 20px 10px; text-align: center; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">NaufalHas4n</div>
+
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#project">Project</a></li>
+        <li><a href="#sertifikat">Sertifikat</a></li>
+    </ul>
+
+    <div class="nav-right">
+        <button class="theme-toggle" id="themeBtn">
+            <i class="fas fa-moon"></i>
+        </button>
+
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</nav>
+
+<section id="home">
+    <div class="home-container">
+        <div class="home-text">
+            <p class="intro">Welcome !</p>
+            <h1>Hello, Saya <span>NaufalHas4n.</span></h1>
+            <p class="desc">
+                Hanya seorang pelajar yang tertarik dengan dunia <b>Programming</b> dan <b>Cybersecurity</b>. Belajar dari bangku SMP hingga sekarang.
+            </p>
+
+            <p class="desc">
+                Saya belajar secara otodidak dengan memanfaatkan berbagai sumber seperti YouTube dan AI untuk memahami konsep, memecahkan masalah, serta meningkatkan keterampilan saya meskipun masih dalam tahap berkembang.
+            </p>
+
+            <a href="#project" class="btn-primary">My Project ↓</a>
+
+            <div class="sosmed-icons">
+                <a href="https://www.instagram.com/naufalhas4n" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://github.com/nflhz21" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/naufal-hasan-05baa1416/" target="_blank"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+
+        <div class="home-image">
+            <img src="Hengker.jpg" alt="Foto Profil">
+        </div>
+    </div>
+</section>
+
+<section id="project">
+    <h2>My Projects</h2>
+    <div class="grid-container">
+        <div class="card">
+            <img src="project1.jpeg" alt="Personal Portfolio V1">
+            <p>Personal Portofolio V1</p>
+        </div>
+        <div class="card">
+            <img src="project2.jpeg" alt="Personal Portfolio V2">
+            <p>Personal Portofolio V2</p>
+        </div>
+    </div>
+</section>
+
+<section id="sertifikat">
+    <h2>Sertifikat & Pelatihan</h2>
+    <div class="grid-container">
+        <div class="card">
+            <img src="serti3.jpeg" alt="Information Security">
+            <p>Information Security - Cyber Academy</p>
+        </div>
+        <div class="card">
+            <img src="serti2.jpeg" alt="Introduction HTML">
+            <p>Introduction HTML - Solo Learn</p>
+        </div>
+        <div class="card">
+            <img src="serti1.jpg" alt="Scratch Programming">
+            <p>Scracity Programming - SMAN 1</p>
+        </div>
+        <div class="card">
+            <img src="serti4.jpeg" alt="Cyber Security Dasar">
+            <p>Cyber Security Dasar - ID Networkers</p>
+        </div>
+    </div>
+</section>
+
+<section id="wishlist">
+    <h2>My Wishlist Skills</h2>
+    <div class="skills-container">
+        <div class="skill html"><i class="fab fa-html5"></i> HTML</div>
+        <div class="skill css"><i class="fab fa-css3-alt"></i> CSS</div>
+        <div class="skill js"><i class="fab fa-js"></i> JavaScript</div>
+        <div class="skill python"><i class="fab fa-python"></i> Python</div>
+        <div class="skill networking"><i class="fas fa-network-wired"></i> Networking</div>
+        <div class="skill linux"><i class="fab fa-linux"></i> Linux</div>
+        <div class="skill ethical"><i class="fas fa-user-shield"></i> Ethical Hacking</div>
+        <div class="skill git"><i class="fab fa-git-alt"></i> Git & GitHub</div>
+    </div>
+</section>
+
+<footer>
+    © 2026 NaufalHas4n | All Rights Reserved.
+</footer>
+
+<script>
+const themeBtn = document.getElementById('themeBtn');
+const body = document.body;
+const icon = themeBtn.querySelector('i');
+
+themeBtn.onclick = () => {
+    if(body.hasAttribute('data-theme')){
+        body.removeAttribute('data-theme');
+        icon.className = "fas fa-moon";
+    } else {
+        body.setAttribute('data-theme','dark');
+        icon.className = "fas fa-sun";
+    }
+};
+
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.querySelector('.nav-links');
+
+hamburger.onclick = () => {
+    hamburger.classList.toggle('active');
+    navLinks.classList.toggle('active');
+};
+</script>
+
+</body>
+</html>
